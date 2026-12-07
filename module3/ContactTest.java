@@ -39,4 +39,14 @@ public class ContactTest {
         Contact c = new Contact("Alan Turing", "555-0001");
         assertTrue(c.toString().contains("555-0001"));
     }
+
+    // Additional test (not from the module examples)
+
+    @Test
+    void twoContacts_withSameName_areIndependent() {
+        Contact other = new Contact("Ada Lovelace", "555-9999");
+        assertNotSame(ada, other);
+        assertEquals("+1 617 555 0101", ada.getPhone());
+        assertEquals("555-9999", other.getPhone());
+    }
 }
