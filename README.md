@@ -12,3 +12,9 @@ CS Foundations Bootcamp.
 ## Programs
 Each module folder contains the source files and supporting materials for that
 module's activities.
+
+## Running the Programs
+Install a Java Development Kit (JDK), then use the module guides for compile and
+run commands: [Module 1](module1/README.md), [Module 2](module2/README.md), and
+[Module 3](module3/README.md). Generated Java class files and the Module 2
+report are excluded from Git.
