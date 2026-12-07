@@ -1,0 +1,11 @@
+{
+    "java.project.sourcePaths": [
+        "module1",
+        "module2",
+        "module3"
+    ],
+    "java.project.outputPath": "out",
+    "java.project.referencedLibraries": [
+        "lib/**/*.jar"
+    ]
+}
