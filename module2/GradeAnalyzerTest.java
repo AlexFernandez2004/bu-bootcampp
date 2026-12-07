@@ -50,4 +50,23 @@ public class GradeAnalyzerTest {
 
         assertEquals(50.0, GradeAnalyzer.calculateAverage(scores), DELTA);
     }
+
+    // Additional tests (not from the module examples)
+
+    @Test
+    void calculateAverage_tenScores_returnsExactAverage() {
+        // Sum = 72+85+91+64+88+77+95+58+83+90 = 803, 803 / 10 = 80.3
+        ArrayList<Integer> scores = scoresOf(72, 85, 91, 64, 88, 77, 95, 58, 83, 90);
+
+        assertEquals(80.3, GradeAnalyzer.calculateAverage(scores), DELTA);
+    }
+
+    @Test
+    void calculateAverage_called_doesNotModifyList() {
+        ArrayList<Integer> scores = scoresOf(70, 80, 90);
+
+        GradeAnalyzer.calculateAverage(scores);
+
+        assertEquals(scoresOf(70, 80, 90), scores);
+    }
 }

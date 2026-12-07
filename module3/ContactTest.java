@@ -1,5 +1,6 @@
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -40,5 +41,23 @@ public class ContactTest {
 
         assertEquals("", empty.getName());
         assertEquals("", empty.getPhone());
+    }
+
+    // Additional tests (not from the module examples)
+
+    @Test
+    void twoContacts_sameName_areIndependentObjects() {
+        Contact other = new Contact("Alice", "555-9999");
+
+        assertNotSame(contact, other);
+        assertEquals("555-1234", contact.getPhone());
+        assertEquals("555-9999", other.getPhone());
+    }
+
+    @Test
+    void toString_phoneWithFormatting_keepsPhoneUnchanged() {
+        Contact formatted = new Contact("Bob Smith", "(617) 555-0100");
+
+        assertEquals("Bob Smith | (617) 555-0100", formatted.toString());
     }
 }
